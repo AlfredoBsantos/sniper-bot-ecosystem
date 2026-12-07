@@ -29,10 +29,9 @@ services:
     ports:
       - "5433:5432"
     environment:
-      - POSTGRES_USER=admin
-      # MUDANÇA IMPORTANTE: Nova senha para forçar a reinicialização correta
-      - POSTGRES_PASSWORD=supersecret
-      - POSTGRES_DB=mempool_data
+      - POSTGRES_USER=${DB_USER:-admin}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-changeme_local_only}
+      - POSTGRES_DB=${DB_NAME:-mempool_data}
     # A SEÇÃO DE VOLUMES FOI COMPLETAMENTE REMOVIDA PARA ESTE TESTE
 
   redpanda-console:
